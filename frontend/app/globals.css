@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Font families resolved from the self-hosted @fontsource packages imported
+       in app/layout.tsx. Tailwind's fontFamily config reads these variables. */
+    --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans";
+    --font-serif: "IBM Plex Serif";
+    --font-mono: "IBM Plex Mono";
+    color-scheme: light;
+    --paper: 246 247 247;
+    --surface: 255 255 255;
+    --raised: 241 244 245;
+    --ink: 14 24 28;
+    --muted: 91 107 114;
+    --rule: 220 227 229;
+    --hydro: 30 110 140;
+    --hydro-soft: 224 236 240;
+    --band-low: 47 125 93;
+    --band-moderate: 108 143 62;
+    --band-elevated: 185 130 24;
+    --band-high: 196 85 31;
+    --band-severe: 142 43 33;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --paper: 11 19 21;
+    --surface: 16 27 31;
+    --raised: 22 36 41;
+    --ink: 232 237 238;
+    --muted: 148 165 171;
+    --rule: 33 50 56;
+    --hydro: 106 178 205;
+    --hydro-soft: 21 44 54;
+    --band-low: 90 176 135;
+    --band-moderate: 155 189 104;
+    --band-elevated: 224 175 78;
+    --band-high: 231 133 78;
+    --band-severe: 214 105 92;
+  }
+
+  * {
+    border-color: rgb(var(--rule));
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "cv05" 1, "ss01" 1;
+  }
+
+  ::selection {
+    background: rgb(var(--hydro) / 0.22);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--hydro));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  h1, h2, h3 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-eyebrow uppercase text-hydro;
+  }
+
+  .shell {
+    @apply mx-auto w-full max-w-shell px-6 md:px-8;
+  }
+
+  .rule-top {
+    @apply border-t border-rule;
+  }
+
+  /* Hairline grid used behind hero sections — a survey sheet, not a gradient. */
+  .graticule {
+    background-image:
+      linear-gradient(to right, rgb(var(--rule) / 0.5) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--rule) / 0.5) 1px, transparent 1px);
+    background-size: 88px 88px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 78%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* MapLibre controls, restyled to match the document surfaces. */
+.maplibregl-ctrl-group {
+  background: rgb(var(--surface)) !important;
+  border: 1px solid rgb(var(--rule)) !important;
+  box-shadow: none !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid rgb(var(--rule)) !important;
+}
+.maplibregl-ctrl-attrib {
+  background: rgb(var(--surface) / 0.86) !important;
+  font-size: 10px !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: rgb(var(--muted)) !important;
+}
