@@ -28,7 +28,7 @@ const FACTORS = [
   },
   {
     name: "Elevation standing",
-    measured: "Copernicus 30 m DEM sampled on an 11×11 grid across a 1.5 km window.",
+    measured: "SRTM 30 m DEM sampled on an 11×11 grid across a 1.5 km window.",
     limit: "Resolution is coarser than a plot. Treat as neighbourhood context.",
   },
   {

@@ -1,6 +1,6 @@
 """Elevation, slope, drainage direction and local-sink detection.
 
-The DEM is sampled as a square grid centred on the property (Copernicus GLO-30
+The DEM is sampled as a square grid centred on the property (SRTM 30 m
 by default, served through OpenTopoData). Everything downstream — the flood
 score, the drainage bearing, the terrain cross-section drawn on the dashboard —
 is derived from that one grid, so it is worth sampling properly rather than
@@ -98,11 +98,11 @@ async def analyse_terrain(coords: Coordinates) -> tuple[TerrainProfile, SourceRe
     source = SourceRecord(
         key="dem",
         name=f"Digital elevation model ({dataset})",
-        provider="OpenTopoData / Copernicus DEM",
+        provider="OpenTopoData / NASA SRTM",
         availability=Availability.OK,
         detail="",
-        licence="Copernicus DEM — free, attribution required",
-        url="https://www.opentopodata.org/datasets/copernicus/",
+        licence="NASA SRTM — public domain",
+        url="https://www.opentopodata.org/datasets/srtm/",
         retrieved_at=utcnow(),
     )
 

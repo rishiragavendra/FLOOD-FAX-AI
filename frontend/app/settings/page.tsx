@@ -12,7 +12,7 @@ import { api, apiBaseUrl } from "@/lib/api";
 const INTEGRATION_LABELS: Record<string, { name: string; detail: string }> = {
   elevation: {
     name: "Elevation model",
-    detail: "Copernicus DEM via OpenTopoData. Required — terrain drives most of the flood score.",
+    detail: "SRTM DEM via OpenTopoData. Required — terrain drives most of the flood score.",
   },
   hydrology: {
     name: "Surface water network",

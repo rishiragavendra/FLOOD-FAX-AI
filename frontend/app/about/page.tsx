@@ -51,7 +51,7 @@ export default function AboutPage() {
 
         <h2 className="pt-4 text-lg">Where the data comes from</h2>
         <p>
-          Elevation from the Copernicus DEM, served via OpenTopoData. Rainfall from the ERA5
+          Elevation from the SRTM DEM, served via OpenTopoData. Rainfall from the ERA5
           reanalysis, served via Open-Meteo. Drainage, water bodies, buildings and roads from
           OpenStreetMap contributors under ODbL. Surface water observations from Copernicus
           Sentinel-2, processed in Google Earth Engine where a deployment has it configured. Every

@@ -42,8 +42,9 @@ class Settings(BaseSettings):
     # --- Upstream geospatial providers ------------------------------------
     nominatim_url: str = "https://nominatim.openstreetmap.org"
     overpass_url: str = "https://overpass-api.de/api/interpreter"
+    overpass_mirror_url: str = "https://overpass.kumi.systems/api/interpreter"
     opentopodata_url: str = "https://api.opentopodata.org/v1"
-    opentopodata_dataset: str = "copernicus30"
+    opentopodata_dataset: str = "srtm30m"
     open_meteo_archive_url: str = "https://archive-api.open-meteo.com/v1/archive"
     user_agent: str = "FloodFaxAI/1.0 (contact: engineering@floodfax.ai)"
     upstream_timeout_seconds: float = 25.0

@@ -162,7 +162,7 @@ class RainfallProfile(BaseModel):
     annual_trend_mm_per_decade: float | None = None
     extreme_trend_events_per_decade: float | None = None
     annual_series: list[dict[str, float]] = Field(default_factory=list)
-    monthly_normals_mm: list[dict[str, float]] = Field(default_factory=list)
+    monthly_normals_mm: list[dict[str, float | str]] = Field(default_factory=list)
 
 
 class SatelliteObservation(BaseModel):

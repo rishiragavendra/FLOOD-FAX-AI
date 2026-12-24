@@ -1,0 +1,54 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "web": {
+      "root": "frontend/",
+      "framework": "nextjs",
+      "rewrites": [
+        {
+          "source": "/property/:id((?!view)[^/]+)/",
+          "destination": "/property/view/"
+        },
+        {
+          "source": "/property/:id((?!view)[^/]+)",
+          "destination": "/property/view/"
+        }
+      ]
+    },
+    "api": {
+      "root": "backend/",
+      "entrypoint": "vercel_app:app",
+      "functions": {
+        "**/*.py": {
+          "maxDuration": 120
+        }
+      }
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:path(health|geocode|analyses)",
+      "destination": {
+        "service": "api"
+      }
+    },
+    {
+      "source": "/api/:path(health|geocode|analyses)/:rest*",
+      "destination": {
+        "service": "api"
+      }
+    },
+    {
+      "source": "/:path(docs|openapi.json)",
+      "destination": {
+        "service": "api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    }
+  ]
+}

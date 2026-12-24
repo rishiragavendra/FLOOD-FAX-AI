@@ -48,7 +48,7 @@ export function SiteFooter() {
       <div className="border-t border-rule">
         <div className="shell flex flex-col gap-2 py-5 text-xs text-muted md:flex-row md:items-center md:justify-between">
           <p>
-            Elevation: Copernicus DEM. Rainfall: ERA5 via Open-Meteo. Map data: © OpenStreetMap
+            Elevation: SRTM DEM. Rainfall: ERA5 via Open-Meteo. Map data: © OpenStreetMap
             contributors, ODbL.
           </p>
           <p>Risk assessment only. Not a survey, valuation, or insurance quotation.</p>

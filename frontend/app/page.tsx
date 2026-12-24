@@ -106,7 +106,7 @@ export default function LandingPage() {
               <HeroSearch />
             </div>
             <p className="mt-5 font-mono text-xs uppercase tracking-wider text-muted">
-              Copernicus DEM · ERA5 rainfall · OpenStreetMap · Sentinel-2
+              SRTM DEM · ERA5 rainfall · OpenStreetMap · Sentinel-2
             </p>
           </div>
 

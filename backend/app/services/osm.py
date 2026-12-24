@@ -13,6 +13,7 @@ proxy, which is the variable that actually drives urban pluvial flooding.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 
 from app.clients.http import request_json
@@ -83,15 +84,28 @@ def _classify(tags: dict[str, str]) -> str | None:
     return None
 
 
+_overpass_turn = asyncio.Semaphore(1)
+
+
 async def _overpass(query: str, provider: str) -> dict:
+    # The public servers allow very few requests at once, so queries take turns, and
+    # a second server is tried when the first is busy.
     settings = get_settings()
-    return await request_json(
-        "POST",
-        settings.overpass_url,
-        data=f"data={query}",
-        headers={"Content-Type": "application/x-www-form-urlencoded"},
-        provider=provider,
-    )
+    urls = [settings.overpass_url, settings.overpass_mirror_url]
+    async with _overpass_turn:
+        for i, url in enumerate(urls):
+            try:
+                return await request_json(
+                    "POST",
+                    url,
+                    data=f"data={query}",
+                    headers={"Content-Type": "application/x-www-form-urlencoded"},
+                    provider=provider,
+                    attempts=2,
+                )
+            except UpstreamUnavailable:
+                if i == len(urls) - 1:
+                    raise
 
 
 async def analyse_hydrology(
