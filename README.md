@@ -1,34 +1,48 @@
-﻿# FloodFax AI 🌊
+# FloodFax AI
 
-An AI-driven geospatial platform for property-level flood risk assessment, vulnerability scoring, and mitigation analytics.
+Flood risk for one exact address, with the evidence behind every number.
 
----
+[![FloodFax report for Velachery, Chennai](docs/preview.jpg)](https://floodfax-ai.vercel.app)
 
-## Overview
+**Live:** https://floodfax-ai.vercel.app
 
-**FloodFax AI** leverages spatial data, elevation profiles, and machine learning models to assess, predict, and visualize localized flood risks for residential and commercial properties.
+## What it does
+- Takes an address, a pair of coordinates or a Google Maps link.
+- Scores flood risk from 0 to 100 and says what drives it.
+- Draws the ground profile through the property and maps the water nearby.
+- Suggests what to do about the risk, and exports the report as a PDF.
 
-* **Geospatial Risk Scoring:** Evaluates historical flood boundaries, precipitation trends, and regional topography.
-* **Property-Level Reports:** Generates automated property vulnerability evaluations.
-* **Modern Architecture:** Decoupled backend and frontend services designed for high throughput and containerized deployment.
+If a data source does not answer, the report says so and lowers its confidence. It never fills the gap with a guess.
 
----
+## Where the data comes from
+| Signal | Source |
+|---|---|
+| Elevation | SRTM 30 m, through OpenTopoData |
+| Water, buildings and roads | OpenStreetMap, through Overpass |
+| 30 years of daily rainfall | ERA5, through Open-Meteo |
+| Satellite water history | Sentinel-2, through Google Earth Engine (optional, needs a key) |
 
-## Tech Stack
+## Built with
+Python, FastAPI and ReportLab on the server. Next.js, TypeScript, Tailwind CSS and MapLibre on the web.
 
-* **Backend:** FastAPI (Python 3.11+), GeoPandas, Shapely
-* **Frontend:** Next.js, React, Tailwind CSS
-* **Database:** PostgreSQL with PostGIS extension
-* **Containerization:** Docker & Docker Compose
+## Run it
+Windows: double-click `run.bat`. macOS or Linux: `./run.sh`. With Docker: `docker compose up --build`.
 
----
+Then open http://localhost:8000. No keys are needed to start. Optional settings are in `backend/.env.example`.
 
-## Project Structure
+## Test it
+```bash
+cd backend
+pip install -r requirements.txt pytest
+python -m pytest
+```
 
-```text
-floodfax-ai/
-├── backend/            # FastAPI app, spatial algorithms & API endpoints
-├── frontend/           # Next.js UI, dashboards & map visualizers
-├── docker-compose.yml  # Multi-container service definitions
-├── .env.example        # Environment variable template
-└── README.md
+## Layout
+```
+backend/    the API: data sources, scoring, PDF reports
+frontend/   the web app
+infra/      the PostgreSQL and PostGIS schema, used when DATABASE_URL is set
+```
+
+## Good to know
+This is a prototype. Do not use it as the only basis for buying a property. On the live demo, recent reports are visible to everyone and are cleared when the server restarts.
