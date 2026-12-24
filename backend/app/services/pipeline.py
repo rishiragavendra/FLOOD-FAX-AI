@@ -33,6 +33,8 @@ from app.services.scoring import score_property
 
 logger = logging.getLogger(__name__)
 
+PROVIDER_SECONDS = 40
+
 
 def _failure_source(key: str, name: str, provider: str, error: Exception) -> SourceRecord:
     return SourceRecord(
@@ -45,14 +47,22 @@ def _failure_source(key: str, name: str, provider: str, error: Exception) -> Sou
     )
 
 
+async def _capped(work):
+    """A provider that hangs is reported as unavailable instead of holding up the report."""
+    try:
+        return await asyncio.wait_for(work, PROVIDER_SECONDS)
+    except asyncio.TimeoutError as exc:
+        raise TimeoutError(f"no answer within {PROVIDER_SECONDS} seconds") from exc
+
+
 async def extract_features(location: Location) -> FeatureBundle:
     coords = location.coordinates
     results = await asyncio.gather(
-        terrain.analyse_terrain(coords),
-        osm.analyse_hydrology(coords),
-        osm.analyse_built_environment(coords),
-        rainfall.analyse_rainfall(coords),
-        satellite.analyse_satellite(coords),
+        _capped(terrain.analyse_terrain(coords)),
+        _capped(osm.analyse_hydrology(coords)),
+        _capped(osm.analyse_built_environment(coords)),
+        _capped(rainfall.analyse_rainfall(coords)),
+        _capped(satellite.analyse_satellite(coords)),
         return_exceptions=True,
     )
 
